@@ -60,7 +60,7 @@ def bi_mat(ten):
 
 # ---------- Facebook ----------
 class Facebook:
-    ma = ("FB_PAGE_TOKEN",)
+    MA = ("FB_PAGE_TOKEN",)
 
     def __init__(self):
         self.token = bi_mat("FB_PAGE_TOKEN")
@@ -114,6 +114,7 @@ class Facebook:
 # ---------- YouTube ----------
 class YouTube:
     API = "https://www.googleapis.com"
+    MA = ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
 
     def __init__(self):
         t = goi("YT lấy quyền", "POST", "https://oauth2.googleapis.com/token", data={
@@ -245,6 +246,10 @@ def main(lenh):
         doc_lich()
         hong = 0
         for m, lop in MANG.items():
+            # Mạng chưa cài mã nào là bình thường khi kiểm tra. Lệnh "dang" thì vẫn báo lỗi.
+            if not any(os.environ.get(k, "").strip() for k in lop.MA):
+                print(f"{m}: CHƯA CÀI, còn thiếu {', '.join(lop.MA)}")
+                continue
             try:
                 print(f"{m}: OK, đúng kênh {lop().ten}")
             except Loi as e:
