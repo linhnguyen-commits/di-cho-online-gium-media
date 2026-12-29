@@ -1,0 +1,36 @@
+name: Tự đăng video Đi Chợ
+on:
+  schedule:
+    # 19:07 tới 21:37 giờ Việt Nam, mỗi 30 phút (cron của GitHub tính theo UTC)
+    - cron: "7,37 12-14 * * *"
+  push:
+    branches: [claude/project-thread-kw3kl1]
+    paths: ["tu-dang/**", ".github/workflows/tu-dang.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tu-dang
+  cancel-in-progress: false
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-kw3kl1
+      - run: |
+          pip install -q requests==2.32.3
+          git config user.name "tu-dang"
+          git config user.email "tu-dang@users.noreply.github.com"
+      # Bấm chạy tay hoặc sửa lịch: chỉ kiểm tra mã, không đăng. Chỉ lịch giờ mới đăng.
+      - if: github.event_name != 'schedule'
+        run: python tu-dang/dang.py kiem-tra
+      - if: github.event_name == 'schedule'
+        run: python tu-dang/dang.py dang
