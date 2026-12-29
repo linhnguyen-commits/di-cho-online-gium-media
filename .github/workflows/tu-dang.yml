@@ -7,6 +7,11 @@ on:
     branches: [claude/project-thread-kw3kl1]
     paths: ["tu-dang/**", ".github/workflows/tu-dang.yml"]
   workflow_dispatch:
+    inputs:
+      dang_ngay:
+        description: "Đăng ngay các bài đã tới giờ (không tick thì chỉ kiểm tra)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -29,8 +34,8 @@ jobs:
           pip install -q requests==2.32.3
           git config user.name "tu-dang"
           git config user.email "tu-dang@users.noreply.github.com"
-      # Bấm chạy tay hoặc sửa lịch: chỉ kiểm tra mã, không đăng. Chỉ lịch giờ mới đăng.
-      - if: github.event_name != 'schedule'
+      # Sửa lịch: chỉ kiểm tra mã, không đăng. Đăng khi tới giờ hoặc chạy tay có tick dang_ngay.
+      - if: github.event_name != 'schedule' && !inputs.dang_ngay
         run: python tu-dang/dang.py kiem-tra
-      - if: github.event_name == 'schedule'
+      - if: github.event_name == 'schedule' || inputs.dang_ngay
         run: python tu-dang/dang.py dang
