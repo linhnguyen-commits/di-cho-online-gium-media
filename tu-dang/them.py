@@ -10,13 +10,15 @@ import sys
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
 AFF = pathlib.Path("/mnt/project-files/affiliate")
+# Video mẹo dùng link của món nào
+MON = {"meo-san-rit": "uniq", "meo-lau-nha": "uniq"}
 LINK = re.compile(r"https://s\.shopee\.vn/\w+")
 
 
 def main(n, gio, mang="fb,yt"):
     ds = json.loads((AFF / "video-thu-mon/caption-thu-mon.json").read_text("utf-8"))
     c = next(x for x in ds if str(x["n"]) == n)
-    link = json.loads((AFF / "nghien-cuu-san-pham/link-subid.json").read_text("utf-8")).get(c["id"], {})
+    link = json.loads((AFF / "nghien-cuu-san-pham/link-subid.json").read_text("utf-8")).get(MON.get(c["id"], c["id"]), {})
 
     def thay(chu, m):
         if LINK.search(chu) and m not in link:
