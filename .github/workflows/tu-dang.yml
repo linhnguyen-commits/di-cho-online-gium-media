@@ -12,6 +12,10 @@ on:
         description: "Đăng ngay các bài đã tới giờ (không tick thì chỉ kiểm tra)"
         type: boolean
         default: false
+      canh:
+        description: "Canh tới 21:20 và đăng đúng giờ hẹn (Claude bật mỗi tối)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -20,7 +24,7 @@ concurrency:
 jobs:
   dang:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 200
     env:
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -35,7 +39,9 @@ jobs:
           git config user.name "tu-dang"
           git config user.email "tu-dang@users.noreply.github.com"
       # Sửa lịch: chỉ kiểm tra mã, không đăng. Đăng khi tới giờ hoặc chạy tay có tick dang_ngay.
-      - if: github.event_name != 'schedule' && !inputs.dang_ngay
+      - if: github.event_name != 'schedule' && !inputs.dang_ngay && !inputs.canh
         run: python tu-dang/dang.py kiem-tra
       - if: github.event_name == 'schedule' || inputs.dang_ngay
         run: python tu-dang/dang.py dang
+      - if: inputs.canh
+        run: python tu-dang/dang.py canh

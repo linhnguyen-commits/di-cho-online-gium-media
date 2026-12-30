@@ -151,6 +151,9 @@ MANG = {"fb": Facebook, "yt": YouTube}
 
 
 # ---------- Lịch ----------
+VN = dt.timezone(dt.timedelta(hours=7))
+
+
 def doc_lich():
     ds = json.loads(LICH.read_text("utf-8"))
     thay = set()
@@ -234,6 +237,25 @@ def chay_dang(now=None):
     return hong
 
 
+def canh(den="21:20"):
+    """Canh tới giờ `den` (giờ Việt Nam) và đăng đúng giờ hẹn, vì lịch cron của GitHub hay bị bỏ lượt."""
+    h, p = map(int, den.split(":"))
+    het = dt.datetime.now(VN).replace(hour=h, minute=p, second=0, microsecond=0)
+    hong = 0
+    while True:
+        if os.environ.get("GITHUB_ACTIONS"):  # lấy lịch và video mới sửa trong lúc canh
+            subprocess.run(["git", "pull", "-q", "--rebase"], cwd=GOC, check=True)
+        hong = max(hong, chay_dang())
+        now, so = dt.datetime.now(VN), doc_so()
+        cho = [b["_gio"] for b in doc_lich() for m in b["mang"]
+               if f"{b['id']}/{m}" not in so and now - TRE_TOI_DA <= b["_gio"] <= het]
+        if now >= het or not cho:
+            return hong
+        nghi = min(max((min(cho) - now).total_seconds() + 1, 60), 600)
+        print(f"{now:%H:%M} bài kế {min(cho).astimezone(VN):%H:%M}, chờ {nghi:.0f} giây", flush=True)
+        time.sleep(nghi)
+
+
 def main(lenh):
     if lenh == "thu":
         so = doc_so()
@@ -258,7 +280,9 @@ def main(lenh):
         return hong
     if lenh == "dang":
         return chay_dang()
-    raise Loi("lệnh phải là thu, kiem-tra hoặc dang")
+    if lenh == "canh":
+        return canh()
+    raise Loi("lệnh phải là thu, kiem-tra, dang hoặc canh")
 
 
 if __name__ == "__main__":
