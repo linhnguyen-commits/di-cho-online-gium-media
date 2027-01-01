@@ -165,12 +165,15 @@ def doc_lich():
         if gio.tzinfo is None:
             raise Loi(f"{b['id']}: giờ thiếu múi giờ +07:00")
         b["_gio"] = gio
-        video = (GOC / b["video"]).resolve()
-        if GOC not in video.parents or not video.is_file():
-            raise Loi(f"{b['id']}: không thấy video {b['video']}")
-        b["_video"] = video
         if not set(b["mang"]) <= set(MANG):
             raise Loi(f"{b['id']}: mạng lạ")
+        b["_video"] = {}
+        for m, n in b["mang"].items():  # mạng có thể có "video" riêng, không thì dùng video chung
+            ten = n.get("video", b["video"])
+            video = (GOC / ten).resolve()
+            if GOC not in video.parents or not video.is_file():
+                raise Loi(f"{b['id']}/{m}: không thấy video {ten}")
+            b["_video"][m] = video
         for m, n in b["mang"].items():
             chu = " ".join(n.values()).lower()
             if " ai" not in chu:
@@ -228,7 +231,7 @@ def chay_dang(now=None):
         so[khoa] = {"trang_thai": "dang-gui", "luc": now.isoformat(timespec="seconds")}
         luu_so(so, f"Bắt đầu đăng {khoa}")
         try:
-            so[khoa].update(ket_noi[m].dang(b["mang"][m], b["_video"]))
+            so[khoa].update(ket_noi[m].dang(b["mang"][m], b["_video"][m]))
         except (Loi, KeyError, ValueError) as e:
             so[khoa].update(trang_thai="loi", loi=str(e) if isinstance(e, Loi) else type(e).__name__)
         luu_so(so, f"Kết quả {khoa}")
@@ -261,7 +264,7 @@ def main(lenh):
         so = doc_so()
         for b in doc_lich():
             for m, n in b["mang"].items():
-                print(f"[{b['gio']}] {b['id']}/{m} {so.get(b['id'] + '/' + m, {}).get('trang_thai', 'chờ')} | {b['video']}")
+                print(f"[{b['gio']}] {b['id']}/{m} {so.get(b['id'] + '/' + m, {}).get('trang_thai', 'chờ')} | {n.get('video', b['video'])}")
                 print("   " + "\n   ".join(f"{k}: {v}" for k, v in n.items()).replace("\n", "\n   "))
         return 0
     if lenh == "kiem-tra":
