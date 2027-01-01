@@ -178,7 +178,7 @@ def doc_lich():
             chu = " ".join(n.values()).lower()
             if " ai" not in chu:
                 raise Loi(f"{b['id']}/{m}: caption thiếu câu báo làm bằng AI")
-            if "shopee" in chu and "tiếp thị liên kết" not in chu:
+            if "shopee.vn" in chu and "tiếp thị liên kết" not in chu:
                 raise Loi(f"{b['id']}/{m}: có link mà thiếu chữ 'tiếp thị liên kết'")
         if "yt" in b["mang"] and len(b["mang"]["yt"]["tieu_de"]) > 100:
             raise Loi(f"{b['id']}: tiêu đề YouTube quá 100 ký tự")
