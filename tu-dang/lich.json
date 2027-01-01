@@ -92,7 +92,7 @@
  },
  {
   "id": "2027-01-02-topgia-giat",
-  "gio": "2027-01-02T19:30:00+07:00",
+  "gio": "2027-01-02T21:00:00+07:00",
   "video": "video/thu-06-topgia-giat.mp4",
   "mang": {
    "fb": {
@@ -368,6 +368,21 @@
     "tieu_de": "Đi làm sớm, không kịp xay sinh tố? | Nhà Bé Giỏ #shorts",
     "mo_ta": "Sáng đi làm sớm, không kịp ngồi xay sinh tố. Máy xay cầm tay Elmich nhỏ gọn, xay xong uống luôn trong cối, khỏi rửa nhiều đồ.\nMáy xay cầm tay Elmich BLE9215: https://s.shopee.vn/6VQerJ1aew\nPhim hoạt hình làm bằng AI. Link trên là link tiếp thị liên kết.\n#NhaBeGio #shorts",
     "video": "video/thu-28-xay-elmich-yt.mp4"
+   }
+  }
+ },
+ {
+  "id": "2027-01-02-phim-vong-vang-t1",
+  "gio": "2027-01-02T19:30:00+07:00",
+  "video": "video/phim-vong-vang-t1.mp4",
+  "mang": {
+   "fb": {
+    "mo_ta": "Tết này nhà Má mất chiếc vòng hồi môn của bà nội. Theo bà con, ai lấy? 👀\nPhim hoạt hình làm bằng AI.\n#NhaBeGio #phimgiadinh #Tet",
+    "video": "video/phim-vong-vang-t1-fb.mp4"
+   },
+   "yt": {
+    "tieu_de": "Tết này nhà Má mất chiếc vòng hồi môn của bà nội | Nhà Bé Giỏ #shorts",
+    "mo_ta": "Tết này nhà Má mất chiếc vòng hồi môn của bà nội. Theo bà con, ai lấy? 👀\nPhim hoạt hình làm bằng AI.\n#NhaBeGio #phimgiadinh #Tet"
    }
   }
  }
