@@ -33,6 +33,10 @@ def main(n, gio, mang="fb,yt"):
         bai["mang"]["fb"] = {"mo_ta": thay(c["fb"], "fb"), "binh_luan": thay(c["cm"], "fb")}
     if "yt" in mang.split(","):
         bai["mang"]["yt"] = {"tieu_de": c["yt"], "mo_ta": thay(c["yd"], "yt")}
+        if c.get("video_yt"):  # bản riêng cho YouTube
+            rieng = AFF / c["video_yt"]
+            shutil.copyfile(rieng, GOC / "video" / rieng.name)
+            bai["mang"]["yt"]["video"] = f"video/{rieng.name}"
     p = GOC / "tu-dang/lich.json"
     lich = json.loads(p.read_text("utf-8"))
     if any(b["id"] == bai["id"] for b in lich):
