@@ -154,6 +154,15 @@ MANG = {"fb": Facebook, "yt": YouTube}
 VN = dt.timezone(dt.timedelta(hours=7))
 
 
+def bo_link(n):
+    """Mạng chưa được Shopee Affiliate duyệt (khong_link trong cau-hinh.json) thì đăng không link."""
+    n.pop("binh_luan", None)
+    dong = [d for d in n["mo_ta"].split("\n") if "shopee.vn" not in d and not d.startswith(("Link Má để", "Bấm link"))]
+    n["mo_ta"] = "\n".join(dong).replace(" · link tiếp thị liên kết", "").replace(" Link trên là link tiếp thị liên kết.", "")
+    if "shopee.vn" in n["mo_ta"] or "link" in n["mo_ta"].lower():
+        raise Loi("mô tả còn nhắc link, sửa lại trong lich.json")
+
+
 def doc_lich():
     ds = json.loads(LICH.read_text("utf-8"))
     thay = set()
@@ -175,6 +184,8 @@ def doc_lich():
                 raise Loi(f"{b['id']}/{m}: không thấy video {ten}")
             b["_video"][m] = video
         for m, n in b["mang"].items():
+            if m in CAU_HINH.get("khong_link", []):
+                bo_link(n)
             chu = " ".join(n.values()).lower()
             if " ai" not in chu:
                 raise Loi(f"{b['id']}/{m}: caption thiếu câu báo làm bằng AI")

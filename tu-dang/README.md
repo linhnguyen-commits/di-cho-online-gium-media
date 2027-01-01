@@ -8,3 +8,4 @@
 - Bài `dang-gui` hoặc `loi` không tự gửi lại, vì có thể đã lên rồi. Xem trên trang trước, chưa lên thì xóa dòng đó trong sổ để gửi lại.
 - Mã truy cập chỉ nằm trong Settings > Secrets and variables > Actions của kho: `FB_PAGE_TOKEN`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Không ghi vào file nào.
 - Chỉ chạy với đúng trang và kênh trong `cau-hinh.json`; mã của trang khác là dừng.
+- `khong_link` trong `cau-hinh.json`: mạng chưa được Shopee Affiliate duyệt, máy tự bỏ link khi đăng; `lich.json` vẫn giữ link. Được duyệt thì xóa mạng đó khỏi danh sách.
